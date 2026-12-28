@@ -34,7 +34,7 @@
       l.classList.add('prom'); l.hidden = false; l.offsetHeight; l.classList.remove('prom');
     };
     new IntersectionObserver((e) => { pieForma = e[0].isIntersecting; if (pieForma && !l.hidden) ver(); }).observe(forma);
-    new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { rada(); o.disconnect(); } }).observe(document.querySelector('.pari'));
+    new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { rada(); o.disconnect(); } }).observe(document.querySelector('.faq'));
     const pulk = setInterval(() => { rada(); if (bija) clearInterval(pulk); }, 25000);
     l.addEventListener('click', (e) => { if (e.target.closest('button,a')) ver(); });
     addEventListener('keydown', (e) => { if (e.key === 'Escape' && !l.hidden) ver(); });
@@ -62,7 +62,7 @@
     b.classList.toggle('kustas', !zems.matches);
     if (zems.matches) { z.dataset.p = 5; b.classList.remove('vakars'); bija = -1; return; }
     const k = b.getBoundingClientRect(), p = Math.max(0, Math.min(1, -k.top / (k.height - innerHeight)));
-    const n = Math.min(5, 1 + Math.floor(p * 5.2));
+    const n = Math.min(5, 2 + Math.floor(p * 4.4)); // sākam ar karkasu
     if (n === bija) return;
     bija = n; z.dataset.p = n; b.classList.toggle('vakars', n === 5);
     li.forEach((e, i) => e.classList.toggle('ir', i < n)); li.forEach((e, i) => e.classList.toggle('nu', i === Math.max(0, n - 1)));
