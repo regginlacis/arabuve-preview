@@ -253,7 +253,8 @@ select.slepts{position:absolute;width:1px;height:1px;min-height:0;padding:0;opac
 .site-header.augsa:has(~main .paldies){color:#fff}.site-header.augsa:has(~main .paldies) .logo img{filter:none}.site-header.augsa:has(~main .paldies) .menu-button{color:#fff}
 
 /* ===== V5: posmu josla, māju skats, salīdzinājums ===== */
-.kustas .posmi-skats{--g:27svh;--h:min(63svh,62vw)}
+.kustas .posmi-skats{--g:27svh;--h:min(58svh,60vw)}
+@media(min-width:1001px){.kustas svg{left:58%}}
 .kustas h2{top:116px;font-size:clamp(32px,4.4vw,66px)}
 .kustas ol{position:absolute;z-index:2;inset:auto var(--edge) calc(var(--g)*.2);display:grid;grid-template-columns:repeat(5,1fr);gap:0 8px;margin:0;padding-top:3.4em}
 .kustas li{padding:0}
@@ -290,8 +291,8 @@ select.slepts{position:absolute;width:1px;height:1px;min-height:0;padding:0;opac
 @media(max-width:760px){
  .kustas .posmi-skats{--g:36svh;--h:min(50svh,71vw)}
  .kustas h2{top:104px;font-size:9vw}
- .kustas ol{bottom:auto;top:calc(100svh - var(--g) + 44px);gap:0 5px;padding-top:0}
- .kustas h3{padding-top:8px;font-size:min(3.4vw,16px);font-stretch:100%}
+ .kustas ol{bottom:auto;top:calc(100svh - var(--g) + 44px);gap:0 8px;padding-top:0}
+ .kustas h3{padding-top:8px;font-family:"Sofia Sans",Arial,sans-serif;font-size:min(3.7vw,16px);letter-spacing:-.01em}
  .kustas li p{top:56px}
  .slidi{padding-inline:7%}.slidi img{height:92vw}.slidi figcaption{padding-bottom:64px}.slidi b{display:block}
  .bultas{right:auto;left:calc(7% + 4px);bottom:0}

@@ -1,8 +1,6 @@
 (() => {
   const h = document.querySelector('.site-header'), hero = document.querySelector('.hero');
   if (hero || document.querySelector('.paldies')) { const f = () => h.classList.toggle('augsa', scrollY < 24); addEventListener('scroll', f, { passive: true }); f(); }
-  const te = document.querySelector('[data-tests]');
-  if (te && location.search === '?tests') { te.hidden = false; document.querySelector('[data-ists]').hidden = true; }
   const st0 = document.querySelector('.stasts');
   if (st0) { st0.classList.add('gaida'); new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { st0.classList.remove('gaida'); o.disconnect(); } }, { threshold: .6 }).observe(st0); }
   const sel = document.querySelector('.enquiry select');

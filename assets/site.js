@@ -137,7 +137,7 @@ all("form.enquiry").forEach((form) => {
     const invalid = required.filter((field) => !check(field));
     if (invalid.length) return invalid[0].focus();
     if (preview) {
-      location.href = "paldies.html?tests";
+      location.href = "paldies.html";
       return;
     }
     one("[name=page]", form).value = location.href;
