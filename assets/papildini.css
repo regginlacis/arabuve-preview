@@ -30,7 +30,7 @@ main>section{min-width:0;border-radius:var(--r)}
 .hero-cover .lead{max-width:27em;margin-top:26px;color:#e8e9ec}
 .hero-action{margin-top:26px}
 .hero-action p{color:#e8e9ec;font-size:18px;max-width:none}
-.hero-action a:not(.button){font-weight:700;color:#fff;white-space:nowrap}
+.hero-action a:not(.button){font-weight:700;color:#fff;white-space:nowrap;display:inline-block;padding:9px 0;margin:-4px 0}
 
 /* zīmējums */
 .posmi{padding:0;background:#dfe4e5;color:var(--ink);overflow:clip;transition:background-color .9s,color .6s}
@@ -123,7 +123,7 @@ svg:not([data-p="5"]) .p5{opacity:0;transition-delay:0s!important}
 .enquire address{gap:0}
 .enquire address a:nth-child(-n+2){font-size:clamp(40px,4.7vw,72px);font-weight:800;line-height:1.12;letter-spacing:-.03em;text-decoration:none}
 .enquire address a:nth-child(-n+2):hover{text-decoration:underline;text-decoration-thickness:4px}
-.enquire address a:nth-child(n+3){margin-top:14px;font-size:20px}
+.enquire address a:nth-child(n+3){margin-top:4px;padding:8px 0;font-size:20px}
 .enquiry{align-content:start}
 .enquiry h2{font-size:26px;letter-spacing:-.01em}
 .enquiry input,.enquiry select,.enquiry textarea{border:0;background-color:#fff;border-radius:8px;font-size:18px}
@@ -188,3 +188,16 @@ body:not(:has(.hero)) .site-footer{margin-top:0;border-radius:var(--r)}
  .posmi svg{max-height:40svh}
 }
 @media(prefers-reduced-motion:reduce){.hero-cover::before{animation:none}.posmi,.posmi svg *,.site-header,.akts li.ok path{transition:none!important}}
+/* telefons guļus */
+@media(max-height:520px) and (min-width:560px){
+ .hero-cover{min-height:calc(100svh - 32px);padding-top:84px;padding-bottom:22px}
+ .hero-cover .hero-photo{inset:0 0 0 auto;width:72%;height:100%;object-position:0 0;-webkit-mask:linear-gradient(90deg,transparent,#000 40%);mask:linear-gradient(90deg,transparent,#000 40%)}
+ .hero-cover::after{background:linear-gradient(0deg,rgba(7,8,15,.94) 10%,rgba(7,8,15,.5) 60%,transparent)}
+ .hero-cover h1{font-size:44px}
+ .hero-cover .lead{margin-top:10px;font-size:17px;max-width:32em}
+ .hero-action{margin-top:12px}
+ .posmi-skats{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);grid-template-rows:auto;gap:28px;padding-top:40px}
+ .posmi:not(.kustas) li{margin-top:12px}.posmi:not(.kustas) h3{font-size:22px}.posmi li p{font-size:16px;margin-bottom:0}
+ .posmi-teksts{padding-bottom:28px}
+ .posmi svg{max-height:none;margin:0;width:100%}
+}
