@@ -67,20 +67,20 @@ svg:not([data-p="5"]) .p5{opacity:0;transition-delay:0s!important}
 .majas>h2,.majas>.lead{padding-inline:var(--edge)}
 .majas>.lead{margin:18px 0 clamp(28px,3.4vw,52px);max-width:calc(34em + var(--edge))}
 .foto+h2{margin-top:var(--space)}
-.salidz-bilde{position:relative;aspect-ratio:1400/787;max-height:92vh;width:100%;--x:50%;overflow:hidden;border-radius:var(--r);touch-action:pan-y}
+.salidz-bilde{position:relative;aspect-ratio:1600/964;max-height:92vh;width:100%;--x:50%;overflow:hidden;border-radius:var(--r);touch-action:pan-y}
 .salidz-bilde img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none}
 .salidz-bilde img+img{clip-path:inset(0 0 0 var(--x))}
 .salidz-bilde i{position:absolute;top:0;bottom:0;left:var(--x);width:3px;margin-left:-1.5px;background:#fff;pointer-events:none}
 .salidz-bilde i svg{position:absolute;top:50%;left:50%;width:60px;max-width:none;height:60px;margin:-30px;padding:15px;border-radius:10px;background:#fff;color:var(--ink)}
 .salidz-bilde input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;padding:0;border:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
 .salidz-bilde:has(input:focus-visible) i svg{outline:4px solid var(--action);outline-offset:3px}
-.foto{display:grid;grid-template-columns:5fr 4fr;gap:clamp(28px,3vw,48px) var(--gap);margin-top:var(--gap);align-items:start}
+.foto{display:grid;grid-template-columns:6fr 5fr;gap:clamp(28px,3vw,48px) var(--gap);margin-top:var(--gap);align-items:start}
 .foto figure{margin:0}
 .foto img{display:block;width:100%;height:auto;border-radius:var(--r)}
-.foto:not(.melna) img{height:min(44vw,720px);object-fit:cover}
+.foto img{height:min(34vw,620px);object-fit:cover}
+.foto:not(.melna) figure:first-child img{object-position:50% 40%}
 .foto figcaption{padding:12px var(--edge) 0;font-size:17px}
-.melna{grid-template-columns:7fr 4fr}
-.melna figure img{height:min(60vw,820px);aspect-ratio:auto!important;object-fit:cover}
+.melna{grid-template-columns:5fr 6fr}
 
 /* apmaksa */
 .ligums{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(40px,6vw,110px);align-items:end;background:var(--action);color:#fff;--focus:#fff}
@@ -107,6 +107,7 @@ svg:not([data-p="5"]) .p5{opacity:0;transition-delay:0s!important}
 .faq{grid-template-columns:1.1fr 1fr;gap:clamp(48px,7vw,130px);padding-block:var(--space)}
 .faq>div:first-child p{max-width:27em;margin-top:24px;font-size:clamp(19px,1.6vw,23px)}
 .faq>div:first-child p+p{margin-top:14px}
+.faq>div:first-child img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;margin-top:36px;border-radius:14px}
 .faq .items{padding-top:4px}
 .faq details,.faq details:last-child{border:0}
 .faq summary{justify-content:flex-start;gap:16px;padding:11px 0;font-size:clamp(20px,1.6vw,23px);font-weight:700}
@@ -122,7 +123,7 @@ svg:not([data-p="5"]) .p5{opacity:0;transition-delay:0s!important}
 .enquire address{gap:0}
 .enquire address a:nth-child(-n+2){font-size:clamp(40px,4.7vw,72px);font-weight:800;line-height:1.12;letter-spacing:-.03em;text-decoration:none}
 .enquire address a:nth-child(-n+2):hover{text-decoration:underline;text-decoration-thickness:4px}
-.enquire address a:nth-child(3){margin-top:14px;font-size:20px}
+.enquire address a:nth-child(n+3){margin-top:14px;font-size:20px}
 .enquiry{align-content:start}
 .enquiry h2{font-size:26px;letter-spacing:-.01em}
 .enquiry input,.enquiry select,.enquiry textarea{border:0;background-color:#fff;border-radius:8px;font-size:18px}
@@ -130,7 +131,7 @@ svg:not([data-p="5"]) .p5{opacity:0;transition-delay:0s!important}
 .enquire .button:hover{background:var(--action-hover)}
 .site-footer,.enquire+.site-footer,main+.site-footer{margin:calc(var(--gap)*-1) var(--gap) var(--gap);padding-top:40px;border:0;border-radius:0 0 var(--r) var(--r);font-size:17px}
 /* sākumlapā telefoni un izvēlne jau ir tieši virs kājenes */
-body:has(.enquire) .site-footer :is(a[href^="#"],a[href^="tel:"],a[href^="mailto:"]):not(.logo){display:none}
+body:has(.enquire) .site-footer :is(a[href^="#"],a[href^="tel:"],a[href^="mailto:"],a[href*="wa.me"]):not(.logo){display:none}
 body:not(:has(.hero)) .site-footer{margin-top:0;border-radius:var(--r)}
 .site-footer .logo img{height:52px;margin-bottom:14px}
 .site-footer small{border:0;padding-top:0}
@@ -166,14 +167,16 @@ body:not(:has(.hero)) .site-footer{margin-top:0;border-radius:var(--r)}
  .posmi svg{width:calc(100% + 28px);max-width:none;margin:0 -14px 64px}
  .salidz-bilde{aspect-ratio:1/1.05}
  .foto,.melna{grid-template-columns:minmax(0,1fr)}
- .foto:not(.melna) img{height:auto;aspect-ratio:4/3}
- .melna figure img{height:auto}
+ .foto{gap:22px}.foto img{height:auto;aspect-ratio:3/2}
+ .kustas{height:310vh}
+ .faq>div:first-child img{aspect-ratio:16/9;margin-top:26px}
+ .enquiry textarea{height:96px;min-height:96px}
  .foto figcaption{padding-top:8px}
  .ligums{padding-block:56px}
  .akts{margin-inline:-6px;padding:22px 20px;transform:rotate(.7deg)}
  .akts li{grid-template-columns:1fr 122px}
  .enquire{grid-template-columns:minmax(0,1fr);padding-block:64px 40px}
- .enquire>div>img{flex:none;height:220px;margin-top:32px}
+ .enquire>div>img{display:none}
  .site-footer,.enquire+.site-footer,main+.site-footer{padding:28px 22px 28px;margin-bottom:78px}
  .phone-bar{gap:8px;padding:8px 10px;background:#fff;box-shadow:0 -1px 0 rgba(0,0,0,.12)}
  .phone-bar a{border-radius:10px;padding:14px 6px;font-size:17px;white-space:nowrap}

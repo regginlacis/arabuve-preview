@@ -17,12 +17,14 @@
     rada();
   }
   const b = document.querySelector('.posmi');
-  if (!b || matchMedia('(prefers-reduced-motion: reduce)').matches || innerHeight < 560) return;
-  b.classList.add('kustas');
+  if (!b || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const zems = matchMedia('(max-height: 520px)'); // telefons guļus: rādām visu uzreiz
   const z = b.querySelector('svg'), li = [...b.querySelectorAll('li')];
   let bija = -1, gaida = false;
   const lasa = () => {
     gaida = false;
+    b.classList.toggle('kustas', !zems.matches);
+    if (zems.matches) { z.dataset.p = 5; b.classList.remove('vakars'); bija = -1; return; }
     const k = b.getBoundingClientRect(), p = Math.max(0, Math.min(1, -k.top / (k.height - innerHeight)));
     const n = Math.min(5, 1 + Math.floor(p * 5.2));
     if (n === bija) return;
