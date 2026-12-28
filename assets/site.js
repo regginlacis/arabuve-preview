@@ -137,7 +137,7 @@ all("form.enquiry").forEach((form) => {
     const invalid = required.filter((field) => !check(field));
     if (invalid.length) return invalid[0].focus();
     if (preview) {
-      status.textContent = form.dataset.preview;
+      location.href = "paldies.html?tests";
       return;
     }
     one("[name=page]", form).value = location.href;
@@ -152,7 +152,7 @@ all("form.enquiry").forEach((form) => {
       });
       if (!response.ok) throw new Error(`Form returned ${response.status}`);
       form.classList.add("is-sent");
-      status.textContent = form.dataset.sent;
+      location.href = "paldies.html";
       dispatchEvent(new CustomEvent("lead", { detail: { form: form.name } }));
     } catch {
       status.textContent = form.dataset.failed;

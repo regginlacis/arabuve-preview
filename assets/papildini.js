@@ -1,6 +1,17 @@
 (() => {
   const h = document.querySelector('.site-header'), hero = document.querySelector('.hero');
-  if (hero) { const f = () => h.classList.toggle('augsa', scrollY < 24); const im = hero.querySelector('img'), g = () => hero.classList.add('gatavs'); im && !im.complete ? (im.addEventListener('load', g), im.addEventListener('error', g)) : g(); setTimeout(g, 5000); addEventListener('scroll', f, { passive: true }); f(); }
+  if (hero || document.querySelector('.paldies')) { const f = () => h.classList.toggle('augsa', scrollY < 24); addEventListener('scroll', f, { passive: true }); f(); }
+  const te = document.querySelector('[data-tests]');
+  if (te && location.search === '?tests') { te.hidden = false; document.querySelector('[data-ists]').hidden = true; }
+  const st0 = document.querySelector('.stasts');
+  if (st0) { st0.classList.add('gaida'); new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { st0.classList.remove('gaida'); o.disconnect(); } }, { threshold: .6 }).observe(st0); }
+  const sel = document.querySelector('.enquiry select');
+  if (sel) {
+    const c = document.createElement('div'); c.className = 'cipi'; sel.classList.add('slepts'); sel.tabIndex = -1;
+    [...sel.options].filter((o) => o.value && o.index).forEach((o) => { const p = document.createElement('button'); p.type = 'button'; p.textContent = o.text; p.setAttribute('aria-pressed', 'false');
+      p.onclick = () => { sel.value = o.value; [...c.children].forEach((x) => x.setAttribute('aria-pressed', String(x === p))); ['input', 'change'].forEach((n) => sel.dispatchEvent(new Event(n, { bubbles: true }))); }; c.append(p); });
+    sel.after(c);
+  }
   const s = document.querySelector('.salidz-bilde');
   if (s) { const r = s.querySelector('input'); const f = () => s.style.setProperty('--x', r.value + '%'); r.addEventListener('input', f); f();
     // līnija vienreiz pati pakustas, lai redz, ka to var vilkt
@@ -20,7 +31,7 @@
     };
     new IntersectionObserver((e) => { pieForma = e[0].isIntersecting; if (pieForma && !l.hidden) ver(); }).observe(forma);
     new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { rada(); o.disconnect(); } }).observe(document.querySelector('.tumsa .foto'));
-    setTimeout(rada, 15000);
+    setTimeout(rada, 25000);
     l.addEventListener('click', (e) => { if (e.target.closest('button,a')) ver(); });
     addEventListener('keydown', (e) => { if (e.key === 'Escape' && !l.hidden) ver(); });
   }
@@ -40,7 +51,7 @@
   const b = document.querySelector('.posmi');
   if (!b || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const zems = matchMedia('(max-height: 520px)'); // telefons guļus: rādām visu uzreiz
-  const z = b.querySelector('svg'), li = [...b.querySelectorAll('li')];
+  const z = b.querySelector('svg'), d = [...b.querySelectorAll('.deli i')], li = [...b.querySelectorAll('li')];
   let bija = -1, gaida = false;
   const lasa = () => {
     gaida = false;
@@ -50,7 +61,7 @@
     const n = Math.min(5, 1 + Math.floor(p * 5.2));
     if (n === bija) return;
     bija = n; z.dataset.p = n; b.classList.toggle('vakars', n === 5);
-    li.forEach((e, i) => e.classList.toggle('nu', i === Math.max(0, n - 1)));
+    d.forEach((e, i) => e.classList.toggle('ir', i < n)); li.forEach((e, i) => e.classList.toggle('nu', i === Math.max(0, n - 1)));
   };
   const prasa = () => { if (!gaida) { gaida = true; requestAnimationFrame(lasa); } };
   addEventListener('scroll', prasa, { passive: true }); addEventListener('resize', prasa); lasa();
