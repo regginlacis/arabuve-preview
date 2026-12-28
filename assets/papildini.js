@@ -24,7 +24,7 @@
   const lasa = () => {
     gaida = false;
     const k = b.getBoundingClientRect(), p = Math.max(0, Math.min(1, -k.top / (k.height - innerHeight)));
-    const n = k.top > innerHeight * .45 ? 0 : Math.min(5, 1 + Math.floor(p * 5.2));
+    const n = Math.min(5, 1 + Math.floor(p * 5.2));
     if (n === bija) return;
     bija = n; z.dataset.p = n; b.classList.toggle('vakars', n === 5);
     li.forEach((e, i) => e.classList.toggle('nu', i === Math.max(0, n - 1)));
