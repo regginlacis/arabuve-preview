@@ -19,19 +19,25 @@
     const io = new IntersectionObserver((e) => { if (!e[0].isIntersecting) return; io.disconnect(); let t0;
       const solis = (t) => { t0 ??= t; const q = Math.min(1, (t - t0) / 2200); if (aiztikts) return; r.value = 50 - 34 * Math.sin(q * 2 * Math.PI) * (1 - q * .4); f(); if (q < 1) requestAnimationFrame(solis); };
       setTimeout(() => requestAnimationFrame(solis), 400); }, { threshold: .55 }); io.observe(s); }
+  const sk = document.querySelector('.slidi');
+  if (sk) { const o = sk.children[1]; sk.scrollLeft = o.offsetLeft + o.offsetWidth / 2 - sk.clientWidth / 2; }
+  if (sk) document.querySelector('.bultas').addEventListener('click', (e) => { const p = e.target.closest('button'); if (!p) return;
+    const f = [...sk.children], v = sk.scrollLeft + sk.clientWidth / 2, c = (x) => x.offsetLeft + x.offsetWidth / 2;
+    let i = f.reduce((a, x, k) => (Math.abs(c(x) - v) < Math.abs(c(f[a]) - v) ? k : a), 0); i = (i + +p.dataset.s + f.length) % f.length;
+    sk.scrollTo({ left: c(f[i]) - sk.clientWidth / 2, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
   const l = document.querySelector('.lapina');
   if (l) {
     const forma = document.querySelector('.enquire'); let bija = false, pieForma = false;
     try { bija = !!sessionStorage.getItem('lapina'); } catch {}
     const ver = () => { l.classList.add('prom'); setTimeout(() => { l.hidden = true; }, 350); };
     const rada = () => {
-      if (bija || pieForma || document.querySelector('.menu-button[aria-expanded=true]')) return;
+      if (bija || pieForma || scrollY < innerHeight || document.querySelector('.menu-button[aria-expanded=true]')) return;
       bija = true; try { sessionStorage.setItem('lapina', '1'); } catch {}
       l.classList.add('prom'); l.hidden = false; l.offsetHeight; l.classList.remove('prom');
     };
     new IntersectionObserver((e) => { pieForma = e[0].isIntersecting; if (pieForma && !l.hidden) ver(); }).observe(forma);
-    new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { rada(); o.disconnect(); } }).observe(document.querySelector('.tumsa .foto'));
-    setTimeout(rada, 25000);
+    new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { rada(); o.disconnect(); } }).observe(document.querySelector('.pari'));
+    const pulk = setInterval(() => { rada(); if (bija) clearInterval(pulk); }, 25000);
     l.addEventListener('click', (e) => { if (e.target.closest('button,a')) ver(); });
     addEventListener('keydown', (e) => { if (e.key === 'Escape' && !l.hidden) ver(); });
   }
@@ -51,7 +57,7 @@
   const b = document.querySelector('.posmi');
   if (!b || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const zems = matchMedia('(max-height: 520px)'); // telefons guļus: rādām visu uzreiz
-  const z = b.querySelector('svg'), d = [...b.querySelectorAll('.deli i')], li = [...b.querySelectorAll('li')];
+  const z = b.querySelector('svg'), li = [...b.querySelectorAll('li')];
   let bija = -1, gaida = false;
   const lasa = () => {
     gaida = false;
@@ -61,7 +67,7 @@
     const n = Math.min(5, 1 + Math.floor(p * 5.2));
     if (n === bija) return;
     bija = n; z.dataset.p = n; b.classList.toggle('vakars', n === 5);
-    d.forEach((e, i) => e.classList.toggle('ir', i < n)); li.forEach((e, i) => e.classList.toggle('nu', i === Math.max(0, n - 1)));
+    li.forEach((e, i) => e.classList.toggle('ir', i < n)); li.forEach((e, i) => e.classList.toggle('nu', i === Math.max(0, n - 1)));
   };
   const prasa = () => { if (!gaida) { gaida = true; requestAnimationFrame(lasa); } };
   addEventListener('scroll', prasa, { passive: true }); addEventListener('resize', prasa); lasa();
